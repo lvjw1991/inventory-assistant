@@ -61,7 +61,7 @@ public class OrderItemService {
                 predicates.add(
                         cb.like(
                                 root.get("supplierCode"),
-                                itemQuery.getSupplierCode().trim() + "%"
+                                "%" + itemQuery.getSupplierCode().trim() + "%"
                         )
                 );
             }
@@ -91,7 +91,7 @@ public class OrderItemService {
                 predicates.add(
                         cb.like(
                                 root.get("barcode"),
-                                itemQuery.getBarcode().trim() + "%"
+                                "%" + itemQuery.getBarcode().trim() + "%"
                         )
                 );
             }
