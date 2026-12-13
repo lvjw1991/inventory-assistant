@@ -90,6 +90,9 @@ public class SecurityConfig {
                         // 用户管理：ADMIN
                         .requestMatchers("/api/user/**")
                         .hasRole("ADMIN")
+                        // 有效期：ADMIN + STAFF
+                        .requestMatchers("/api/inventory/**")
+                        .hasAnyRole("ADMIN", "STAFF")
                         // 其余接口需要登录
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
